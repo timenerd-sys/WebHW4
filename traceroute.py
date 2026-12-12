@@ -21,7 +21,7 @@ def parse_args() -> argparse.Namespace:
         args.ip = str(ipaddress.ip_address(args.ip))
     except ValueError:
         parser.error(f'bad IP address: {args.ip}')
-    if args.timeout <= 0:
+    if args.timeout < 1:
         parser.error('timeout must be positive')
     if args.max_hops < 1:
         parser.error('number of requests must be positive')

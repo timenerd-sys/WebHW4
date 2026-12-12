@@ -18,9 +18,9 @@ class Tracer:
 
     def build(self, ttl: int) -> Packet:
         if self.ipv6:
-            packet = IPv6(dst=self.ip, hlim=ttl)
+            packet: Packet = IPv6(dst=self.ip, hlim=ttl)
         else:
-            packet = IP(dst=self.ip, ttl=ttl)
+            packet: Packet = IP(dst=self.ip, ttl=ttl)
 
         if self.protocol == 'tcp':
             return packet / TCP(dport=self.port, flags='S')
